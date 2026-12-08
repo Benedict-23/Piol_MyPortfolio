@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import head %}
+{% block content %}
+<section class="wrap">
+  {{ head(site.about) }}
+  <div class="grid2">
+    {% for c in site.about.cards %}
+    <div class="card"><h3>{{ c.title }}</h3><p class="pre">{{ c.text }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

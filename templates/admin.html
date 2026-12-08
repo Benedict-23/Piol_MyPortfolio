@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | {{ site.name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body data-csrf="{{ csrf_token() }}" data-static="{{ url_for('static', filename='') }}">
+  <header class="topbar">
+    <strong class="brand">Admin <span>· {{ site.brand.main }}</span></strong>
+    <span id="status" class="status">All changes saved</span>
+    <a class="btn-ghost" href="{{ url_for('home') }}" target="_blank" rel="noopener">View site ↗</a>
+    <button id="save" class="btn-primary" disabled>Save changes</button>
+    <form method="post" action="{{ url_for('admin_logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn-ghost" type="submit">Log out</button>
+    </form>
+  </header>
+
+  <div class="layout">
+    <nav class="tabs" id="tabs">
+      <button data-tab="profile">Profile &amp; Home</button>
+      <button data-tab="about">About</button>
+      <button data-tab="skills">Skills</button>
+      <button data-tab="projects">Projects</button>
+      <button data-tab="contact">Contact info</button>
+      <button data-tab="messages">Messages{% if messages %} <span class="badge">{{ messages|length }}</span>{% endif %}</button>
+      <button data-tab="account">Account</button>
+    </nav>
+
+    <main>
+      {% for category, text in get_flashed_messages(with_categories=true) %}<div class="flash {{ category }}">{{ text }}</div>{% endfor %}
+
+      <div id="editor"></div>
+
+      <section class="panel" id="panel-messages" hidden>
+        <h2>Messages</h2>
+        <p class="muted">Sent from the contact form on your website. Only you can see these.</p>
+        <div id="msglist">
+          {% for m in messages %}
+          <article class="msg-card" data-id="{{ m.id }}">
+            <div class="msg-head">
+              <div><strong>{{ m.name }}</strong> · <a href="mailto:{{ m.email }}">{{ m.email }}</a><br><small>{{ m.time|nice_time }}</small></div>
+              <button class="icon danger" data-delete="{{ m.id }}" title="Delete">×</button>
+            </div>
+            <p>{{ m.message }}</p>
+          </article>
+          {% endfor %}
+          <p class="muted empty" {% if messages %}hidden{% endif %}>No messages yet.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-account" hidden>
+        <h2>Account</h2>
+        <p class="muted">Logged in as <strong>{{ admin_user }}</strong>. Your admin page is at <code>/admin</code> on your site address.</p>
+        {% if env_password %}
+          <p class="muted">The password is set with the <code>ADMIN_PASSWORD</code> environment variable, so it can't be changed here.</p>
+        {% else %}
+        <form method="post" action="{{ url_for('admin_password') }}" class="narrow">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="field"><label for="cur">Current password</label><input id="cur" name="current" type="password" autocomplete="current-password" required></div>
+          <div class="field"><label for="new">New password (min 8 characters)</label><input id="new" name="new" type="password" autocomplete="new-password" minlength="8" required></div>
+          <div class="field"><label for="again">New password again</label><input id="again" name="again" type="password" autocomplete="new-password" minlength="8" required></div>
+          <button class="btn-primary" type="submit">Change password</button>
+        </form>
+        {% endif %}
+      </section>
+    </main>
+  </div>
+
+  <script type="application/json" id="site-data">{{ site|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

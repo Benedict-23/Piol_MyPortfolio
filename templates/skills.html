@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import head %}
+{% block content %}
+<section class="wrap">
+  {{ head(site.skills) }}
+  <div class="grid3">
+    <div class="card">
+      <h3>{{ site.skills.t1 }}</h3>
+      {% for sk in site.skills.technical %}
+      <div class="skill">
+        <div class="row"><span>{{ sk.name }}</span><span>{{ sk.label }}</span></div>
+        <div class="track"><div class="fill" data-level="{{ sk.level }}"></div></div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <h3>{{ site.skills.t2 }}</h3>
+      <div class="chips">{% for c in site.skills.software %}<span class="chip">{{ c }}</span>{% endfor %}</div>
+    </div>
+    <div class="card">
+      <h3>{{ site.skills.t3 }}</h3>
+      <div class="chips">{% for c in site.skills.soft %}<span class="chip">{{ c }}</span>{% endfor %}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

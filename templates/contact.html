@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import head %}
+{% block content %}
+<section class="wrap">
+  {{ head(site.contact) }}
+  <div class="contact">
+    <div>
+      <p class="lead pre">{{ site.contact.lead }}</p>
+      {% if site.contact.email %}
+      <div class="card"><h3>Email</h3><p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p></div>
+      {% endif %}
+      <div class="chips">
+        {% for l in site.contact.links %}
+          {% if l.url %}<a class="chip" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>
+          {% else %}<span class="chip">{{ l.label }}</span>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <form class="card" method="post" action="{{ url_for('contact_post') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="field"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" maxlength="80" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" maxlength="120" required></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message..." maxlength="3000" required></textarea></div>
+      <button class="btn" type="submit">Send message</button>
+      <p class="msg" id="sent" role="status">
+        {% for category, text in get_flashed_messages(with_categories=true) %}<span class="{{ category }}">{{ text }}</span>{% endfor %}
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}

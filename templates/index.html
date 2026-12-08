@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">{{ site.home.eyebrow }}</div>
+    <h1>{{ site.name }}</h1>
+    <p class="pre">{{ site.tagline }}</p>
+    <div class="btns">
+      <a class="btn" href="{{ url_for('projects') }}">View my work</a>
+      <a class="btn ghost" href="{{ url_for('contact') }}">Get in touch</a>
+    </div>
+  </div>
+  <div class="avatar">
+    {% if site.photo %}<img src="{{ site.photo|asset }}" alt="Profile photo">{% else %}<div class="ph">👤</div>{% endif %}
+  </div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import head %}
+{% block content %}
+<section class="wrap">
+  {{ head(site.projects) }}
+  <div class="grid3">
+    {% for p in site.projects.list %}
+    <article class="card project">
+      {% if p.image %}<img src="{{ p.image|asset }}" alt="{{ p.title }}">{% else %}<div class="thumb t{{ loop.index0 % 3 + 1 }}"></div>{% endif %}
+      <h3>{{ p.title }}</h3>
+      <p class="pre">{{ p.desc }}</p>
+      {% if p.tags %}<div class="chips">{% for t in p.tags %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
+      {% if p.url %}<a class="link" href="{{ p.url }}" target="_blank" rel="noopener noreferrer">View project →</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if site.projects.achievements %}
+  <h2 class="sub">{{ site.projects.achTitle }}</h2>
+  <div class="grid3">
+    {% for a in site.projects.achievements %}
+    <div class="card ach"><h3>{{ a.title }}</h3><p class="pre">{{ a.text }}</p></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

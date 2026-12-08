@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap notfound">
+  <div class="eyebrow">404</div>
+  <h2 class="title">Page not found</h2>
+  <p>That page doesn't exist.</p>
+  <a class="btn" href="{{ url_for('home') }}">Back home</a>
+</section>
+{% endblock %}
