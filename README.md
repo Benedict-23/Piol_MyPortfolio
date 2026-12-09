@@ -54,9 +54,6 @@ Fonts — Georgia and Arial system fonts
 ## Contact
 
 Email: [pioljhonbenedict@gmail.com](mailto:pioljhonbenedict@gmail.com)
-## Credits
-[Template, icon set, image, or other resource] — [creator and source link]
-[Team project, if applicable] — [team credit and my specific role]
 ## Contact
 [GitHub profile](YOUR_GITHUB_PROFILE_URL)
 [Optional professional profile](PROFILE_URL)
