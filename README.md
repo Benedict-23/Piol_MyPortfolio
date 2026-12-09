@@ -36,8 +36,6 @@ I am a 3rd-year BS Information Technology student at Far Eastern University, int
 **Admin page:** 
 Add /admin to the site address (http://127.0.0.1:5000/admin). On the first run the terminal prints a one-time admin password (username admin). Change it under Admin → Account, or run python app.py --set-password. Visitors can only view the site; only the admin can edit it.
 
-> GitHub Pages only hosts static files, so it cannot run this Flask app. To put the site online, use a Python host such as PythonAnywhere or Render.
-
 ## Folder Structure
 app.py — Flask server: pages, admin login, saving, uploads, QR code
 requirements.txt — Python dependencies (Flask, qrcode)
